@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://stamatissdr.github.io/personalportf/sitemap-index.xml

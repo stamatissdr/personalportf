@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import Tile from '../components/Tile.astro';
+---
+
+<Base
+  title="Stamatis Sidiras — Developer"
+  description="Stamatis Sidiras — developer working across enterprise SAP, distributed systems, and the open web. Based in Thessaloniki."
+  theme="paper"
+>
+  <main
+    class="grid h-dvh w-screen grid-cols-2 grid-rows-2 mobile:h-auto mobile:min-h-screen mobile:grid-cols-1 mobile:grid-rows-[repeat(4,minmax(50vh,1fr))]"
+  >
+    <Tile
+      number="01 / Index"
+      hint="Press to enter"
+      title="Let's"
+      italic="meet."
+      cta="About"
+      sub="Who I am, where I work, what I'm building right now."
+      href="/meet"
+      transitionName="panel-meet"
+      theme="paper"
+      class="border-r border-b border-current mobile:border-r-0"
+    />
+    <Tile
+      number="02 / Work"
+      hint="3 selected"
+      title="Personal"
+      italic="projects."
+      cta="Catalogue"
+      sub="Edge AI, brand collaborations, the studio I co-founded."
+      href="/projects"
+      transitionName="panel-projects"
+      theme="ink"
+      class="border-b border-current"
+    />
+    <Tile
+      number="03 / Record"
+      hint="PDF available"
+      title="CV."
+      cta="Résumé"
+      sub="Education, experience, skills, certifications."
+      href="/cv"
+      transitionName="panel-cv"
+      theme="forest"
+      class="border-r border-current mobile:border-r-0 mobile:border-b"
+    />
+    <Tile
+      number="04 / Reach"
+      hint="Open inbox"
+      title="Get in"
+      italic="touch."
+      cta="Email, LinkedIn, GitHub"
+      sub="Best by email. I usually reply within a day."
+      href="/contact"
+      transitionName="panel-contact"
+      theme="paper"
+    />
+  </main>
+</Base>

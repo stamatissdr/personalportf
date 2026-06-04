@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(npx astro *)",
+      "Bash(node -e \"const p=require\\('./node_modules/tailwindcss/package.json'\\);console.log\\('tailwindcss',p.version\\)\")",
+      "Bash(sed -n '1,20p' node_modules/@fontsource-variable/fraunces/full.css)",
+      "Bash(sed -n '1,20p' node_modules/@fontsource-variable/bricolage-grotesque/standard.css)",
+      "Bash(sed -n '1,20p' node_modules/@fontsource-variable/bricolage-grotesque/wght.css)",
+      "Bash(sed -n '1,20p' node_modules/@fontsource-variable/jetbrains-mono/wght.css)",
+      "Bash(node -e \"const l=require\\('astro/loaders'\\); console.log\\(Object.keys\\(l\\)\\)\")",
+      "Bash(node -e ' *)",
+      "Bash(node scripts/gen-assets.mjs)",
+      "Bash(awk '{print $5, $9}')",
+      "Bash(node -e \"require\\('sharp'\\)\\('public/og.png'\\).metadata\\(\\).then\\(m=>console.log\\(m.width+'x'+m.height, m.format\\)\\)\")",
+      "Bash(node -e \"require\\('sharp'\\)\\('public/og.png'\\).metadata\\(\\).then\\(m=>console.log\\('og:', m.width+'x'+m.height, m.format\\)\\)\")",
+      "Read(//Applications/Google Chrome.app/Contents/MacOS/**)",
+      "Read(//Applications/Chromium.app/Contents/MacOS/**)",
+      "Read(//Applications/Microsoft Edge.app/Contents/MacOS/**)",
+      "Read(//Users/stamatis_sdr/Library/Caches/**)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:4322/REPO/)",
+      "Read(//tmp/**)",
+      "Read(//private/tmp/**)"
+    ]
+  }
+}

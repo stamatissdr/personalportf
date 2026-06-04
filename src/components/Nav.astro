@@ -1,0 +1,20 @@
+---
+// Persistent fixed nav. mix-blend-difference keeps it legible over every
+// panel background (paper / ink / forest). The wrapper ignores pointer
+// events so it never blocks the landing tiles; children re-enable them.
+---
+
+<nav
+  class="pointer-events-none fixed inset-x-0 top-0 z-50 flex items-center justify-between px-7 py-5 font-mono text-[11px] uppercase tracking-[0.08em] text-paper mix-blend-difference mobile:px-5 mobile:py-4 mobile:text-[10px]"
+  aria-label="Site identity"
+>
+  <div class="pointer-events-auto font-medium">Stamatis Sidiras</div>
+
+  <div class="pointer-events-auto flex gap-6 mobile:gap-4">
+    <span
+      class="before:mr-1.5 before:align-[1px] before:text-[9px] before:text-signal before:content-['●']"
+    >Available</span>
+    <span class="mobile:hidden">Thessaloniki / GR</span>
+    <span class="mobile:hidden">MMXXVI</span>
+  </div>
+</nav>

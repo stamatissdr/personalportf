@@ -1,0 +1,85 @@
+---
+import { withBase } from '../lib/base';
+
+interface Props {
+  number: string;
+  hint: string;
+  title: string;
+  /** Italic second line (Fraunces <em>). Omit for single-word tiles (CV). */
+  italic?: string;
+  cta: string;
+  sub: string;
+  /** Root-relative path, e.g. "/meet". Base path is applied here. */
+  href: string;
+  /** view-transition name shared with the destination section page. */
+  transitionName: string;
+  theme: 'paper' | 'ink' | 'forest';
+  /** Positional border utilities passed from the grid. */
+  class?: string;
+}
+
+const {
+  number,
+  hint,
+  title,
+  italic,
+  cta,
+  sub,
+  href,
+  transitionName,
+  theme,
+  class: className,
+} = Astro.props;
+
+// bg + text + per-theme hover brightness (from portfolio.html .box:hover rules).
+const themeClasses: Record<Props['theme'], string> = {
+  paper: 'bg-paper text-ink hover:brightness-[0.96]',
+  ink: 'bg-ink text-paper hover:brightness-[1.15]',
+  forest: 'bg-forest text-paper hover:brightness-[0.92]',
+};
+
+// Prefix the GitHub Pages base path (slash-safe).
+const url = withBase(href);
+const label = `Open: ${italic ? `${title} ${italic}` : title}`;
+---
+
+<a
+  href={url}
+  transition:name={transitionName}
+  aria-label={label}
+  class:list={[
+    'group relative flex flex-col justify-between overflow-hidden px-11 pt-10 pb-9 text-left transition-[filter] duration-[400ms] ease-[ease]',
+    'mobile:px-7 mobile:pt-8 mobile:pb-7',
+    themeClasses[theme],
+    className,
+  ]}
+>
+  <div class="flex items-start justify-between font-mono text-[11px] tracking-[0.1em]">
+    <span class="opacity-75">{number}</span>
+    <span class="uppercase opacity-[0.55]">{hint}</span>
+  </div>
+
+  <h2
+    class="my-6 font-serif text-[clamp(52px,7.5vw,120px)] font-light leading-[0.86] tracking-[-0.035em] [font-variation-settings:'opsz'_144,'SOFT'_30] mobile:my-4 mobile:text-[clamp(56px,14vw,96px)]"
+  >
+    {title}{
+      italic && (
+        <>
+          <br />
+          <em class="inline-block italic [font-variation-settings:'opsz'_144,'SOFT'_100,'wght'_400]">
+            {italic}
+          </em>
+        </>
+      )
+    }
+  </h2>
+
+  <div class="flex items-end justify-between font-mono text-[11px] uppercase tracking-[0.08em]">
+    <span
+      class="inline-flex items-center gap-2.5 after:inline-block after:transition-transform after:duration-[350ms] after:ease-cta after:content-['→'] group-hover:after:translate-x-2"
+    >{cta}</span>
+    <span
+      class="max-w-[50%] text-right normal-case leading-normal tracking-[0.04em] opacity-60 mobile:hidden"
+    >{sub}</span>
+  </div>
+</a>
