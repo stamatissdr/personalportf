@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import CloseButton from '../components/CloseButton.astro';
+import { getCollection, render } from 'astro:content';
+
+const proj = 'grid grid-cols-[100px_1fr_240px] gap-12 border-t border-paper py-14 last:border-b mobile:grid-cols-1 mobile:gap-5 mobile:py-10';
+const projTitle = "mb-6 font-serif text-[clamp(36px,4.8vw,72px)] font-light leading-[0.92] tracking-[-0.025em] [font-variation-settings:'opsz'_144,'SOFT'_50] mobile:text-[clamp(36px,9vw,56px)]";
+const projEm = "italic text-forest [font-variation-settings:'opsz'_144,'SOFT'_100]";
+const projBody = 'mb-6 max-w-[60ch] font-sans text-[16px] leading-[1.65] opacity-[0.88]';
+const projMeta = 'font-mono text-[11px] leading-[1.9] tracking-[0.04em] opacity-70';
+const dt = 'mt-3.5 text-[10px] uppercase tracking-[0.12em] opacity-70 first:mt-0';
+const stack = 'mt-1 mb-1 flex flex-wrap gap-x-3 gap-y-1';
+const chip = "after:ml-3 after:opacity-50 after:content-['·'] last:after:content-none";
+
+// Newest first by start year ("2025 — 2026" → 2025).
+const entries = (await getCollection('projects')).sort(
+  (a, b) => parseInt(b.data.year, 10) - parseInt(a.data.year, 10)
+);
+const projects = await Promise.all(
+  entries.map(async (e) => ({ ...e.data, Body: (await render(e)).Content }))
+);
+---
+
+<Base
+  title="Personal projects — Stamatis Sidiras"
+  description="Selected projects — distributed edge AI for smart factories, Paroysia Studios, and We Work Digital."
+  theme="ink"
+>
+  <CloseButton theme="ink" />
+
+  <article transition:name="panel-projects" class="min-h-dvh bg-ink">
+    <div class="mx-auto max-w-[1240px] px-11 pt-24 pb-[140px] mobile:px-6 mobile:pt-[88px] mobile:pb-[100px]">
+      <div class="mb-3 font-mono text-[11px] uppercase tracking-[0.12em] opacity-60">
+        02 / Work — Selected
+      </div>
+      <h1
+        class="mb-16 max-w-[14ch] font-serif text-[clamp(68px,11vw,168px)] font-light leading-[0.86] tracking-[-0.045em] [font-variation-settings:'opsz'_144,'SOFT'_30] mobile:mb-10 mobile:text-[clamp(56px,16vw,96px)]"
+      >
+        Personal<br /><em class={`${projEm} [font-variation-settings:'opsz'_144,'SOFT'_100,'wght'_400]`}>projects.</em>
+      </h1>
+
+      {
+        projects.map((p) => (
+          <article class={proj}>
+            <div class="font-mono text-[11px] tracking-[0.12em]">{p.number}</div>
+            <div class="min-w-0">
+              <h2 class={projTitle}>{p.title}<em class={projEm}>{p.italic}</em></h2>
+              <div class={projBody}><p.Body /></div>
+              {p.link && (
+                <a
+                  href={p.link}
+                  target="_blank"
+                  rel="noopener"
+                  class="font-mono text-[11px] uppercase tracking-[0.1em] border-b border-current pb-0.5 transition-colors hover:text-forest after:content-['_↗']"
+                >
+                  {p.link.replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, '')}
+                </a>
+              )}
+            </div>
+            <dl class={projMeta}>
+              {p.type && (<><dt class={dt}>Type</dt><dd class="mb-1">{p.type}</dd></>)}
+              {p.role && (<><dt class={dt}>Role</dt><dd class="mb-1">{p.role}</dd></>)}
+              <dt class={dt}>Year</dt>
+              <dd class="mb-1">{p.year}</dd>
+              <dt class={dt}>Status</dt>
+              <dd class="mb-1">{p.status}</dd>
+              <dt class={dt}>Stack</dt>
+              <dd class={stack}>
+                {p.stack.map((s) => <span class={chip}>{s}</span>)}
+              </dd>
+            </dl>
+          </article>
+        ))
+      }
+    </div>
+  </article>
+</Base>

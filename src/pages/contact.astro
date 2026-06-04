@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import CloseButton from '../components/CloseButton.astro';
+
+const channelBase = 'group block border-ink py-8 transition-colors mobile:border-r-0 mobile:border-b mobile:px-0 mobile:py-6';
+const channelLabel = 'mb-3 font-mono text-[10px] uppercase tracking-[0.14em] opacity-60';
+const channelValue = "inline-flex items-center gap-2.5 font-serif text-[22px] [font-variation-settings:'opsz'_72,'wght'_500] group-hover:text-forest after:font-sans after:text-[16px] after:opacity-50 after:transition-transform after:content-['↗'] group-hover:after:translate-x-1 group-hover:after:-translate-y-1 group-hover:after:opacity-100";
+---
+
+<Base
+  title="Get in touch — Stamatis Sidiras"
+  description="Get in touch with Stamatis Sidiras — email, LinkedIn, GitHub. Based in Thessaloniki."
+  theme="paper"
+>
+  <CloseButton theme="paper" />
+
+  <article transition:name="panel-contact" class="min-h-dvh bg-paper">
+    <div class="mx-auto max-w-[1240px] px-11 pt-24 pb-[140px] mobile:px-6 mobile:pt-[88px] mobile:pb-[100px]">
+      <div class="mb-3 font-mono text-[11px] uppercase tracking-[0.12em] opacity-60">
+        04 / Reach — Get in touch
+      </div>
+      <h1
+        class="mb-16 max-w-[14ch] font-serif text-[clamp(68px,11vw,168px)] font-light leading-[0.86] tracking-[-0.045em] [font-variation-settings:'opsz'_144,'SOFT'_30] mobile:mb-10 mobile:text-[clamp(56px,16vw,96px)]"
+      >
+        Say<br /><em class="italic text-forest [font-variation-settings:'opsz'_144,'SOFT'_100,'wght'_400]">hello.</em>
+      </h1>
+
+      <a
+        href="mailto:sidiras.stamatis@gmail.com"
+        class="mb-[88px] inline-block break-words font-serif text-[clamp(38px,7.5vw,108px)] font-light italic leading-[0.95] tracking-[-0.035em] text-forest transition-colors [font-variation-settings:'opsz'_144,'SOFT'_60,'wght'_350] hover:text-forest-deep hover:underline hover:decoration-2 hover:underline-offset-[12px] mobile:mb-14 mobile:text-[clamp(34px,11vw,60px)]"
+      >sidiras.stamatis@gmail.com</a>
+
+      <div class="mb-16 grid grid-cols-3 border-t border-b border-ink mobile:grid-cols-1">
+        <a href="#" target="_blank" rel="noopener" class:list={[channelBase, 'border-r pr-6 pl-0']}>
+          <div class={channelLabel}>Professional</div>
+          <div class={channelValue}>LinkedIn</div>
+        </a>
+        <a href="#" target="_blank" rel="noopener" class:list={[channelBase, 'border-r pr-6 pl-6']}>
+          <div class={channelLabel}>Code</div>
+          <div class={channelValue}>GitHub</div>
+        </a>
+        <a href="mailto:sidiras.stamatis@gmail.com" class:list={[channelBase, 'pr-0 pl-6 mobile:border-b-0']}>
+          <div class={channelLabel}>Direct</div>
+          <div class={channelValue}>Email</div>
+        </a>
+      </div>
+
+      <p class="max-w-[50ch] font-serif text-[clamp(18px,1.8vw,22px)] leading-[1.5] opacity-85 [font-variation-settings:'opsz'_30,'wght'_400]">
+        Best reached by <em class="italic text-forest">email</em>. Open to interesting work
+        in distributed systems, enterprise SAP, and the unglamorous parts of the modern web.
+        Replies usually inside a day.
+      </p>
+
+      <footer class="mt-24 flex flex-wrap justify-between gap-3 border-t border-ink pt-7 font-mono text-[11px] uppercase tracking-[0.08em] opacity-55">
+        <span>© Stamatis Sidiras / MMXXVI</span>
+        <span>Set in Fraunces &amp; Bricolage Grotesque</span>
+        <span>Thessaloniki / GR</span>
+      </footer>
+    </div>
+  </article>
+</Base>

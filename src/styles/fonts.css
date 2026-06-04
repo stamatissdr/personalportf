@@ -1,0 +1,21 @@
+/* ─────────────────────────────────────────────────────────────
+   FONTS — self-hosted variable fonts via @fontsource-variable.
+   Axes mirror what portfolio.html actually drives, no more.
+   ───────────────────────────────────────────────────────────── */
+
+/* Fraunces — display serif.
+   The design varies opsz + SOFT + wght together (and uses italic),
+   so the combined multi-axis files are required. The WONK axis is
+   bundled into `full` by fontsource and cannot be split off. */
+@import '@fontsource-variable/fraunces/full.css';
+@import '@fontsource-variable/fraunces/full-italic.css';
+
+/* Bricolage Grotesque — body sans.
+   Used only at its default optical size / width (no font-variation
+   -settings anywhere in the design), so the weight axis alone is the
+   minimal honest import. */
+@import '@fontsource-variable/bricolage-grotesque/wght.css';
+
+/* JetBrains Mono — labels, nav, meta.
+   Weights 400 & 500, upright only. */
+@import '@fontsource-variable/jetbrains-mono/wght.css';

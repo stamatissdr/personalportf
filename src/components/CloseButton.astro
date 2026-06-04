@@ -1,0 +1,30 @@
+---
+import { withBase } from '../lib/base';
+
+interface Props {
+  theme: 'paper' | 'ink' | 'forest';
+}
+
+const { theme } = Astro.props;
+
+// Per-theme close-button treatment, from portfolio.html .panel__close rules.
+const themeClasses: Record<Props['theme'], string> = {
+  paper: 'bg-ink text-paper hover:bg-forest hover:text-paper',
+  ink: 'bg-paper text-ink hover:bg-forest hover:text-paper',
+  forest: 'bg-paper text-forest hover:bg-ink hover:text-paper',
+};
+
+// Back to the landing (base-path aware, slash-safe).
+const home = withBase();
+---
+
+<a
+  href={home}
+  data-print-hide
+  aria-label="Close"
+  class:list={[
+    'fixed top-5 right-6 z-10 inline-flex items-center gap-2.5 rounded-full py-[11px] pr-4 pl-[18px] font-mono text-[11px] uppercase tracking-[0.12em] transition-colors duration-300',
+    "after:mt-0.5 after:text-[18px] after:leading-[0] after:content-['×']",
+    themeClasses[theme],
+  ]}
+>Close</a>

@@ -1,0 +1,73 @@
+---
+import '../styles/fonts.css';
+import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+import Nav from '../components/Nav.astro';
+import { withBase } from '../lib/base';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Sets the body background so view transitions don't flash. */
+  theme?: 'paper' | 'ink' | 'forest';
+}
+
+const { title, description, theme = 'paper' } = Astro.props;
+
+// Background + matching text colour per panel theme.
+const themeClass: Record<NonNullable<Props['theme']>, string> = {
+  paper: 'bg-paper text-ink',
+  ink: 'bg-ink text-paper',
+  forest: 'bg-forest text-paper',
+};
+
+// Absolute URLs for SEO (fall back gracefully if `site` is unset).
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const ogImage = Astro.site ? new URL(withBase('og.png'), Astro.site).href : withBase('og.png');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+
+    <!-- Favicons: SVG for modern browsers, .ico fallback -->
+    <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
+    <link rel="icon" type="image/x-icon" sizes="any" href={withBase('favicon.ico')} />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <ClientRouter />
+  </head>
+  <body class={themeClass[theme]}>
+    <Nav />
+    <slot />
+
+    <!-- ESC on any section page navigates back to the landing (view-transitioned). -->
+    <script>
+      import { navigate } from 'astro:transitions/client';
+      const home = import.meta.env.BASE_URL;
+      const norm = (p: string) => p.replace(/\/+$/, '');
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && norm(location.pathname) !== norm(home)) {
+          navigate(home);
+        }
+      });
+    </script>
+  </body>
+</html>
