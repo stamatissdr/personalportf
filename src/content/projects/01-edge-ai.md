@@ -4,6 +4,7 @@ title: "Smart Factory Edge AI —"
 italic: "Dynamic Offloading System"
 year: "2025 — 2026"
 status: "In progress"
+link: "https://github.com/stamatissdr/edge-ai-smart-factory"
 type: "Undergraduate thesis"
 stack:
   - Python

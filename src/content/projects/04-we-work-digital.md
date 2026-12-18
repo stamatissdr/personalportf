@@ -1,5 +1,5 @@
 ---
-number: "03"
+number: "04"
 title: "We Work "
 italic: "Digital"
 year: "2022 — 2024"

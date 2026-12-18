@@ -1,5 +1,5 @@
 ---
-number: "02"
+number: "03"
 title: "Paroysia "
 italic: "Studios"
 year: "2024 — present"
