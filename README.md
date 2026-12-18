@@ -1,31 +1,19 @@
-# personalportf
+# Portfolio
 
-Personal portfolio — Astro 5, Tailwind 4, TypeScript (strict). Deploys to GitHub Pages.
+My personal site: **[stamatissdr.github.io/personalportf](https://stamatissdr.github.io/personalportf/)**
 
-## Commands
+Built with Astro 5, Tailwind CSS 4 and strict TypeScript. Projects, experience, education, skills and certifications live in typed content collections under `src/content/`, so updating the site means editing Markdown or YAML, not markup. Pages use view transitions, and every page has SEO and Open Graph tags plus a sitemap.
 
-All commands are run from the project root:
+## Run locally
 
-| Command           | Action                                       |
-| :---------------- | :------------------------------------------- |
-| `npm install`     | Install dependencies                         |
-| `npm run dev`     | Start the dev server at `localhost:4321`     |
-| `npm run build`   | Build the production site to `./dist/`       |
-| `npm run preview` | Preview the production build locally         |
+```bash
+npm install
+npm run dev      # http://localhost:4321/personalportf/
+npm run build    # static output in dist/
+```
 
 ## Deployment
 
-Pushes to `main` are built and deployed to GitHub Pages by
-`.github/workflows/deploy.yml` (uses `withastro/action`).
+Every push to `main` is built and deployed to GitHub Pages by `.github/workflows/deploy.yml`.
 
-Before the first deploy, set `site` and `base` in `astro.config.mjs`:
-
-```js
-site: 'https://<username>.github.io',
-base: '/<repo>',
-```
-
-The site will be served at `https://<username>.github.io/<repo>/`.
-
-> `public/.nojekyll` is intentional — it stops GitHub Pages from stripping
-> the `_astro/` build folder. Do not delete it.
+`public/.nojekyll` is intentional: it stops GitHub Pages from ignoring the `_astro/` build folder.
