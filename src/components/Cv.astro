@@ -1,0 +1,99 @@
+---
+// Web version of the one-page CV (December 2026).
+const skills = [
+  ['AI & Data', 'Computer vision (YOLOv8n edge inference), LLM feature design (Azure OpenAI), agentic coding tools (Claude Code)'],
+  ['Languages', 'Python (incl. MicroPython), Groovy (JVM, in production), Java (university), JavaScript / React, ABAP, SQL'],
+  ['Cloud & Platform', 'Docker, Kubernetes (K3s), Microsoft Azure (Container Apps, Blob Storage), SAP BTP Integration Suite, Git'],
+  ['Enterprise & Data', 'SAP S/4HANA & ERP, IDoc / EDI, REST & OData APIs, relational databases (SQL, ABAP Open SQL), MongoDB'],
+  ['Observability & Delivery', 'Log- and trace-based root-cause analysis, message monitoring, structured logging, CI/CD fundamentals, Scrum'],
+];
+const jobs = [
+  {
+    title: 'SAP ABAP & Cloud Integration Developer · Deloitte',
+    when: 'Dec 2024 – Present · Thessaloniki, GR',
+    points: [
+      ['Integration development', 'Build SAP Integration Suite (CPI) flows between an S/4HANA implementation and an external logistics partner: IDoc-to-XML/EDI mappings, SFTP/HTTPS adapters, OData enrichment via Cloud Connector, exception handling.'],
+      ['Requirements to design', 'Translate functional specs and partner EDI guidelines into technical designs with functional consultants.'],
+      ['JVM scripting & reuse', 'Write reusable Groovy script collections for payload logging and dynamic mapping logic, shared across flows.'],
+      ['Test automation', 'Built a proof-of-concept integration flow that the team adopted as its standard testing setup.'],
+      ['Root-cause analysis', 'Diagnose mapping exceptions, 401/403 auth errors and splitter issues from message monitoring and logs.'],
+      ['ABAP development', 'BAdIs (e.g. purchase-order email automation with duplicate-send protection), SmartForms, IDoc processing and LIS statistics; Scrum with cross-border teams.'],
+    ],
+  },
+  {
+    title: 'IT & Systems Lead · We Call Solutions',
+    when: 'Mar 2024 – Nov 2024 · Thessaloniki, GR',
+    points: [
+      ['', 'Managed IT infrastructure, access controls, network maintenance and security compliance; ran staff tech onboarding.'],
+      ['', 'Coordinated delivery of digital client projects, aligning business requirements with technical execution.'],
+    ],
+  },
+];
+const projects = [
+  {
+    title: 'Distributed Edge-AI System for Smart Factories · Undergraduate thesis',
+    stack: 'Python, YOLOv8n, K3s, Docker, MQTT (Mosquitto), Raspberry Pi 5',
+    points: [
+      'Engineered a multi-node K3s edge cluster running containerized Python YOLOv8n inference services for real-time object detection.',
+      'Inference results published as structured JSON over per-line MQTT topics, a consistent event stream for downstream services.',
+    ],
+  },
+  {
+    title: 'Field Sentinel · Multi-tenant SaaS for regulated cultivation',
+    stack: 'Python, FastAPI, React, MongoDB, Docker, Microsoft Azure',
+    points: [
+      'Full-stack platform being extended into a GACP-compliant record system for a licensed medical-cultivation facility, with plant-level barcode traceability and four role-based access levels.',
+      'Defined the AI use-case boundary: LLM features (Azure OpenAI summaries, assistant) stay on-screen, never in signed records.',
+      'Migrating hosting to Azure (Container Apps, MongoDB Atlas, Blob Storage) within a fixed monthly budget.',
+    ],
+  },
+];
+---
+
+<div class="cv">
+  <h2>Stamatis Sidiras</h2>
+  <p class="sub">Software Developer · Enterprise Integration &amp; Applied AI</p>
+  <p class="meta">
+    Stuttgart, DE · <a href="mailto:sidiras.stamatis@gmail.com">sidiras.stamatis@gmail.com</a> ·
+    <a href="https://github.com/stamatissdr" target="_blank" rel="noopener">github.com/stamatissdr</a> ·
+    <a href="https://www.linkedin.com/in/stamatis-sidiras-86585a283" target="_blank" rel="noopener">LinkedIn</a>
+  </p>
+
+  <h3>Profile</h3>
+  <p>
+    Software developer at Deloitte building SAP integration flows and ABAP extensions for S/4HANA logistics
+    landscapes, with hands-on applied-AI work: a distributed edge computer-vision system on Kubernetes (K3s) and a
+    multi-tenant SaaS platform for a regulated industry. Comfortable taking a business requirement through design,
+    build, testing and production support.
+  </p>
+
+  <h3>Technical skills</h3>
+  <dl>{skills.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl>
+
+  <h3>Work experience</h3>
+  {jobs.map((j) => (
+    <>
+      <div class="row"><b>{j.title}</b><span>{j.when}</span></div>
+      <ul>{j.points.map(([k, v]) => <li>{k && <b>{k}: </b>}{v}</li>)}</ul>
+    </>
+  ))}
+
+  <h3>Projects</h3>
+  {projects.map((p) => (
+    <>
+      <div class="row"><b>{p.title}</b></div>
+      <p class="st">{p.stack}</p>
+      <ul>{p.points.map((v) => <li>{v}</li>)}</ul>
+    </>
+  ))}
+
+  <h3>Education, certifications &amp; languages</h3>
+  <div class="row"><b>B.Sc. Computer Science · Democritus University of Thrace (DUTH)</b><span>208 / 240 ECTS · Expected 2027</span></div>
+  <p>
+    <b>Relevant coursework:</b> Artificial Intelligence, Computational Intelligence, Pattern Recognition, Distributed
+    Systems &amp; Big Data, Parallel &amp; Distributed Computing, Databases, Object-Oriented Programming (Java), Design
+    Patterns, Software Engineering, Operating Systems
+  </p>
+  <p><b>Certifications:</b> Microsoft Certified: Azure Fundamentals (AZ-900) · Cisco IoT certification · Google Crash Course on Python (Coursera)</p>
+  <p><b>Languages:</b> English (professional working proficiency) · German (beginner) · Greek (native)</p>
+</div>
