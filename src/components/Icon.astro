@@ -1,0 +1,29 @@
+---
+import { withBase } from '../lib/base';
+
+interface Props {
+  label: string;
+  icon: 'file' | 'folder' | 'cable';
+  /** Opens the <template data-win> with this id in a window. */
+  win?: string;
+  /** Or navigates here on open. */
+  href?: string;
+  /** Random position on the desktop, draggable. */
+  scatter?: boolean;
+}
+const { label, icon, win, href, scatter = false } = Astro.props;
+const Tag = href ? 'a' : 'div';
+---
+
+<Tag
+  class:list={['ic', { scatter }]}
+  href={href}
+  tabindex="0"
+  role={href ? undefined : 'button'}
+  data-win={win}
+  title={label}
+  aria-label={`Open ${label}`}
+>
+  <img src={withBase(`icons/${icon}.png`)} alt="" width="64" height="64" />
+  <span>{label}</span>
+</Tag>

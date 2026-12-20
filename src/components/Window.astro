@@ -1,0 +1,29 @@
+---
+import { withBase } from '../lib/base';
+
+interface Props {
+  id: string;
+  title: string;
+  icon: 'file' | 'folder' | 'cable';
+  size?: 'mid' | 'wide';
+  /** Adds an "Open on GitHub" button. */
+  url?: string;
+}
+const { id, title, icon, size, url } = Astro.props;
+---
+
+<template data-win={id}>
+  <section class:list={['win', size]} role="dialog" aria-label={title}>
+    <div class="tb">
+      <img src={withBase(`icons/${icon}.png`)} alt="" /><i>{title}</i>
+      <button class="x" aria-label="Close">×</button>
+    </div>
+    {url && (
+      <div class="tools">
+        <a class="btn" href={url} target="_blank" rel="noopener">Open on GitHub ↗</a>
+        <span>{url.replace('https://', '')}</span>
+      </div>
+    )}
+    <div class="body"><slot /></div>
+  </section>
+</template>

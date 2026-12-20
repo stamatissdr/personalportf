@@ -6,6 +6,9 @@ on:
     branches: [main]
   # Allow manual runs from the Actions tab
   workflow_dispatch:
+  # Rebuild daily so new GitHub repos and README edits show up on the site
+  schedule:
+    - cron: '0 5 * * *'
 
 # Permissions required for GitHub Pages deployment
 permissions:
@@ -26,6 +29,9 @@ jobs:
         uses: actions/checkout@v4
       - name: Build with Astro
         uses: withastro/action@v3
+        env:
+          # Read repos and READMEs from the GitHub API at build time (see src/lib/github.ts)
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         # withastro/action installs deps, runs `astro build`, and uploads
         # the Pages artifact. It auto-detects the package manager and reads
         # `base` from astro.config.mjs.
